@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Beautiful Wife</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:'Georgia',serif;
+    overflow:hidden;
+}
+
+/* SLIDER */
+.slider{
+    display:flex;
+    width:500%;
+    height:100vh;
+    transition:transform 1.2s ease-in-out;
+}
+.section{
+    width:100vw;
+    height:100vh;
+    flex-shrink:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:40px;
+}
+
+/* INTRO */
+.intro{
+    background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+    color:#5c1a2e;
+    font-size:42px;
+}
+
+.start-btn{
+    margin-top:40px;
+    padding:15px 35px;
+    font-size:20px;
+    background:white;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+.start-btn:hover{
+    transform:scale(1.1);
+}
+
+/* ROSE DAY */
+.rose{
+    background:#e9e7d1;
+}
+.rose img{
+    width:400px;
+    max-width:80%;
+    display:block;
+    margin:0 auto 30px auto;
+}
+.rose-text{
+    font-size:22px;
+    max-width:700px;
+}
+
+/* CHOCOLATE DAY */
+.chocolate{
+    background:linear-gradient(135deg,#3e2723,#6d4c41);
+    color:white;
+}
+.pixel-choco{
+    width:220px;
+    height:220px;
+    margin-top:30px;
+    background:repeating-linear-gradient(
+        0deg,
+        #5d4037,
+        #5d4037 20px,
+        #4e342e 20px,
+        #4e342e 40px
+    );
+    position:relative;
+}
+.wrapper{
+    position:absolute;
+    width:220px;
+    height:120px;
+    top:0;
+    background:repeating-linear-gradient(
+        90deg,
+        #d32f2f,
+        #d32f2f 10px,
+        #b71c1c 10px,
+        #b71c1c 20px
+    );
+    animation:unwrap 3s infinite alternate ease-in-out;
+}
+@keyframes unwrap{
+    from{transform:translateY(0);}
+    to{transform:translateY(-100px);}
+}
+
+/* PROMISE DAY */
+.promise{
+    background:linear-gradient(135deg,#4a148c,#880e4f);
+    color:white;
+}
+.promise-text{
+    font-size:22px;
+    max-width:800px;
+    line-height:1.6;
+}
+
+/* FINAL */
+.forever{
+    background:linear-gradient(135deg,#ff0844,#ffb199);
+    color:white;
+    font-size:48px;
+}
+
+/* HEARTS */
+.transition-heart{
+    position:fixed;
+    font-size:20px;
+    pointer-events:none;
+    animation:burst 2s linear forwards;
+}
+@keyframes burst{
+    0%{transform:translateY(100vh) scale(0.5);opacity:0;}
+    50%{opacity:1;}
+    100%{transform:translateY(-20vh) scale(1.3);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slider" id="slider">
+
+<section class="section intro">
+<div>A LITTLE SOMETHING FOR MY BEAUTIFUL WIFE</div>
+<button class="start-btn" onclick="startExperience()">LETS GO WIFEY</button>
+</section>
+
+<section class="section rose">
+<img src="rose.png" alt="Roses">
+<div class="rose-text">
+First day of valentines thaaa yeh meri jaaaannn, real mein toh rose de nai saka lekinnnn aese hi sahiiii. MMMMMMWAAAAHHHIEEEEEEE!!
+</div>
+</section>
+
+<section class="section chocolate">
+<h1>CHOCOLATE DAY</h1>
+<div class="pixel-choco">
+<div class="wrapper"></div>
+</div>
+</section>
+
+<section class="section promise">
+<h1>PROMISE TO YOU</h1>
+<div class="promise-text">
+I PROMISE YOU THAT I WILL ALWAYS STAY BY YOUR SIDE AND I WILL ALWAYS BE BY YOUR SIDE NO MATTER WHAT AND ME AND YOU WILL ALWAAAAYS STAY TOGETHER, THATS A PROMISE MERI JAAANNNN!
+</div>
+</section>
+
+<section class="section forever">
+FOREVER STARTS HERE MITTHO BABYYYYY
+</section>
+
+</div>
+
+<script>
+const slider=document.getElementById("slider");
+const music=document.getElementById("music");
+
+let current=0;
+let slideInterval;
+
+/* HEART EFFECT */
+function createHearts(){
+    for(let i=0;i<30;i++){
+        let heart=document.createElement("div");
+        heart.className="transition-heart";
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(Math.random()*25+15)+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>heart.remove(),2000);
+    }
+}
+
+/* MOVE SLIDE */
+function nextSlide(){
+    if(current>=4){
+        clearInterval(slideInterval);
+        return;
+    }
+
+    createHearts();
+    current++;
+    slider.style.transform="translateX(-"+(current*100)+"vw)";
+}
+
+/* START EXPERIENCE */
+function startExperience(){
+    music.volume=0.4;
+    music.play();
+
+    /* Immediately move to second page */
+    nextSlide();
+
+    /* Then every 10 seconds */
+    slideInterval = setInterval(nextSlide,10000);
+}
+</script>
+
+</body>
+</html>
